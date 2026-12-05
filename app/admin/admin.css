@@ -66,6 +66,14 @@ h2 { font-size: 1.4rem; letter-spacing: -.04em; }
 .metric.primary { background: #204e40; color: white; border-color: #204e40; }
 .primary span, .primary em { color: #d3e8d6; }
 .card { margin: .95rem auto; padding: 1.25rem 1.4rem; }
+.evidence summary { font-size: 1.12rem; }
+.claim { max-width: 48em; font-size: 1.15rem; font-weight: 600; word-break: keep-all; }
+.evidence-links { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .8rem 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.evidence-links li { border-top: 1px solid var(--line); padding-top: .55rem; }
+.evidence-links a { font-weight: 650; }
+.evidence-links span { display: block; color: var(--muted); }
+.deployment { border-top: 1px solid var(--line); padding-top: .65rem; color: var(--muted); }
+.deployment code { overflow-wrap: anywhere; }
 .section-head { margin-bottom: 1rem; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; white-space: nowrap; }

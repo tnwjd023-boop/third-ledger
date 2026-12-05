@@ -15,6 +15,7 @@
     <a href="#ledger-section" data-view="settlements"><span aria-hidden="true">▤</span>기간별 정산</a>
     <a href="#monitor" data-view="security"><span aria-hidden="true">◎</span>감시자 알림</a>
     <a href="#security" data-view="security"><span aria-hidden="true">◇</span>역할과 권한</a>
+    <a href="#evidence"><span aria-hidden="true">§</span>검증 근거</a>
     <a href="#operations"><span aria-hidden="true">✎</span>거래 서명</a>
   </nav>
 </aside>
@@ -35,6 +36,19 @@
       <article class="metric"><span>변경 대기</span><strong id="changeMetric">—</strong><em>수취 계정 및 역할 키</em></article>
       <article class="metric"><span>최근 감시자 알림</span><strong id="securityAlertCount">—</strong><em>최근 기록 최대 30건</em></article>
     </div>
+  </section>
+  <section class="card evidence" id="evidence">
+    <details>
+      <summary>양사 서명과 검증 근거</summary>
+      <p class="claim">한 회사의 키가 모두 유출돼도 상대 회사가 서명하지 않으면 확정 명세의 금액·수취 계정·버전은 바뀌지 않는다.</p>
+      <ul class="evidence-links">
+        <li><a href="https://github.com/kimsabin725/third-ledger/blob/main/docs/attack-tests.md" target="_blank" rel="noopener noreferrer">공격 테스트 결과</a><span>T18·T19·T20·X01</span></li>
+        <li><a href="https://github.com/kimsabin725/third-ledger/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">키별 위협 모델</a><span>키가 유출됐을 때의 피해 상한</span></li>
+        <li><a href="https://github.com/kimsabin725/third-ledger/blob/main/docs/fuzz.md" target="_blank" rel="noopener noreferrer">무작위 순서 테스트</a><span>장부 불변식과 실행 결과</span></li>
+        <li><a href="https://github.com/kimsabin725/third-ledger/blob/main/docs/devnet.md" target="_blank" rel="noopener noreferrer">Devnet 거래 기록</a><span>장면 1·2와 Squads 키 교체</span></li>
+      </ul>
+      <p class="deployment">업그레이드 권한이 제거된 Devnet 프로그램<br><a href="https://explorer.solana.com/address/BLVrLLxUTJPiJJtvHMp4FSrfXGrX3rrRk8Sd9HdMd9Rx?cluster=devnet" target="_blank" rel="noopener noreferrer"><code>BLVrLLxUTJPiJJtvHMp4FSrfXGrX3rrRk8Sd9HdMd9Rx</code></a></p>
+    </details>
   </section>
   <section class="card" id="ledger-section" data-view="settlements">
     <div class="section-head"><h2>기간별 정산</h2><span>단위 USDC</span></div>

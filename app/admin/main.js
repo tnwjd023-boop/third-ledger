@@ -11,6 +11,9 @@ import { evidenceFor, matchDeposit } from "./receipt.mjs";
 
 const el = id => document.getElementById(id);
 const securityView = document.body.dataset.console === "security";
+const evidence = el("evidence").querySelector("details");
+evidence.open = securityView || location.hash === "#evidence";
+document.querySelector('nav a[href="#evidence"]').addEventListener("click", () => { evidence.open = true; });
 const securityActions = new Set(["pause","extend_pause","resume","propose_payee","cancel_payee","propose_rotation","confirm_rotation","cancel_rotation"]);
 function workspaceLinks(address) {
   const query = address ? "?" + new URLSearchParams({pair:address}) : "";
@@ -402,6 +405,7 @@ el("keyFile").onchange = async () => {
 allowedNetwork().then(()=>{el("keyLabel").hidden=false;}).catch(()=>{if(el("network").textContent==="네트워크 확인 중") el("network").textContent="네트워크 확인 실패";});
 
 function selectSection() {
+  if (location.hash === "#evidence") evidence.open = true;
   const links = document.querySelectorAll("nav a");
   for (const link of links) {
     if (link.hash === (location.hash || "#overview")) link.setAttribute("aria-current", "location");
